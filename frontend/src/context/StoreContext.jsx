@@ -9,7 +9,7 @@ const StoreContextProvider = (props) => {
   const [token, setToken] = useState("");
   const [query, setQuery] = useState(""); // 🔥 for search filter
 
-  const url = "http://localhost:4000"; // backend URL
+  const url = "https://food-del-backend-bter.onrender.com"; // backend URL
 
   // --------------------------
   // Fetch food list from backend
@@ -150,3 +150,4 @@ const StoreContextProvider = (props) => {
 };
 
 export default StoreContextProvider;
+
