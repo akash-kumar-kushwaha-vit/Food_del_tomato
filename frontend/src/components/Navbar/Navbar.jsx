@@ -6,10 +6,10 @@ import { StoreContext } from '../../context/StoreContext';
 
 export default function Navbar({ setShowLogin }) {
   const [menu, setMenu] = useState("menu");
+  const { getTotalCartAmount, token, setToken, query, setQuery } = useContext(StoreContext); // ✅ use context query
+  const navigate = useNavigate();
 
-  const { getTotalCartAmount, token, setToken } = useContext(StoreContext);
-  const navigate=useNavigate();
-  const logout=()=>{
+  const logout = () => {
     localStorage.removeItem("token");
     setToken("");
     navigate("/");
@@ -25,7 +25,16 @@ export default function Navbar({ setShowLogin }) {
         <a href='#footer' onClick={() => setMenu("contact-us")} className={menu === "contact-us" ? "active" : ""}>contact-us</a>
       </ul>
       <div className="nav-right">
-        <img src={assets.search_icon} alt="" />
+       
+  <img src={assets.search_icon} alt="Search" />
+  <input 
+    type="text" 
+    placeholder="Search..." 
+    value={query} 
+    onChange={(e) => setQuery(e.target.value.toLowerCase())} 
+  />
+
+
         <div className="search-icon">
           <Link to='/cart'><img src={assets.basket_icon} alt="" /></Link>
           <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
@@ -35,13 +44,12 @@ export default function Navbar({ setShowLogin }) {
           <div className="navbar-profile">
             <img src={assets.profile_icon} alt="" />
             <ul className="nav-profile-dropdown">
-              <li onClick={()=>navigate('/myorders')}><img src={assets.bag_icon} alt="" /><p>Order</p></li>
+              <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" /><p>Order</p></li>
               <hr />
               <li onClick={logout}><img src={assets.logout_icon} alt="" /><p>Logout</p></li>
             </ul>
           </div>
         }
-
       </div>
     </div>
   )

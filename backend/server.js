@@ -4,44 +4,41 @@ import { connectDB } from "./config/db.js";
 import foodRouter from "./routes/foodRoute.js";
 import userRouter from "./routes/userRoute.js";
 import cartRouter from "./routes/cartRouter.js";
-import "dotenv/config"
-
-
-import path from 'path';
-import { fileURLToPath } from 'url';
 import orderRouter from "./routes/orderRoute.js";
+import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 
-
+// Handle ES module paths
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// App config
+const app = express();
+const port = process.env.PORT || 4000; // ✅ use env port for Render
 
-
-// app config 
-const app =express();
-const port=4000;
-
-
-// middlewere
+// Middleware
 app.use(express.json());
 app.use(cors());
 
-//db connection 
-connectDB();
+// Database connection
+connectDB(); // ✅ will now use your MONGO_URI from .env
 
+// API routes
+app.use("/api/food", foodRouter);
+app.use("/api/user", userRouter);
+app.use("/api/cart", cartRouter);
+app.use("/api/order", orderRouter);
 
-// app endpoint
-app.use("/api/food",foodRouter);
-app.use('/images',express.static(path.join(__dirname, 'uploads')));
-app.use("/api/user",userRouter);
-app.use("/api/cart",cartRouter);
-app.use('/api/order',orderRouter);
+// Serve uploaded images
+app.use("/images", express.static(path.join(__dirname, "uploads")));
 
-app.get('/',(req,res)=>{
-    res.send("api working");
-})
+// Base route
+app.get("/", (req, res) => {
+  res.send("✅ API working successfully");
+});
 
-
-app.listen(port,()=>{
-    console.log(`srver runing on port ${port}`);
-})
+// Server start
+app.listen(port, () => {
+  console.log(`🚀 Server running on port ${port}`);
+});

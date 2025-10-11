@@ -513,3 +513,78 @@
         color: #000;
     }
 }
+/* Search container wrapper (icon + input) */
+.nav-right .search-icon-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Hide input by default */
+.nav-right .search-icon-wrapper input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  margin-left: 8px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ecf0f1;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  pointer-events: none; /* prevents clicking when hidden */
+}
+
+/* Show input when container has .active class */
+.nav-right .search-icon-wrapper.active input {
+  width: 220px;
+  opacity: 1;
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+  pointer-events: auto;
+}
+
+/* On focus expand more */
+.nav-right .search-icon-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+  width: 280px;
+}
+
+/* Placeholder styling */
+.nav-right .search-icon-wrapper input::placeholder {
+  color: rgba(236, 240, 241, 0.7);
+  font-weight: 400;
+}
+
+/* Search icon styling */
+.nav-right .search-icon-wrapper img {
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  filter: brightness(0) invert(1);
+  transition: all 0.3s ease;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.nav-right .search-icon-wrapper img:hover {
+  transform: scale(1.15) rotate(5deg);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 992px) {
+  .nav-right .search-icon-wrapper.active input { width: 180px; }
+}
+
+@media screen and (max-width: 768px) {
+  .nav-right .search-icon-wrapper.active input { width: 140px; }
+}
+
+@media screen and (max-width: 576px) {
+  .nav-right .search-icon-wrapper.active input { width: 100px; }
+}

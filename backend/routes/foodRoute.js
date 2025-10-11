@@ -3,7 +3,7 @@ import { addFood,listFood ,removeFood} from "../controllers/foodController.js";
 import multer from "multer";
 
 
-const foodRouter =express.Router();
+ const foodRouter =express.Router();
 
 // image store ingine
 const storage=multer.diskStorage({
@@ -20,7 +20,7 @@ foodRouter.get('/list',listFood)
 foodRouter.post('/remove',removeFood);
 
 
-
+export {foodRouter};
 
 
 

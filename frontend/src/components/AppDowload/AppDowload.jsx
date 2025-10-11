@@ -6,7 +6,7 @@ export default function AppDowload() {
   return (
     <div className='app-dowload' id='app-dowload'>
       <p>
-        Download the <span>Tomato App</span> today! <br />
+        Download the <span>EatNow</span> today! <br />
         Order food anytime, anywhere with just one tap.
       </p>
       <div className="app-dowload-platfrom">

@@ -7,34 +7,49 @@ const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
   const [food_list, setFoodList] = useState([]);
   const [token, setToken] = useState("");
+  const [query, setQuery] = useState(""); // 🔥 for search filter
 
-  const url = "http://localhost:4000";
+  const url = "http://localhost:4000"; // backend URL
 
-  // Fetch food list
+  // --------------------------
+  // Fetch food list from backend
+  // --------------------------
   const fetchFoodList = async () => {
     try {
       const response = await axios.get(`${url}/api/food/list`);
-      setFoodList(response.data.data || []);
+      // ✅ Some APIs return {data: {data: []}}, some just {data: []}
+      setFoodList(response.data.data || response.data || []);
     } catch (err) {
       console.error("Fetch food list error:", err);
     }
   };
 
+  // --------------------------
   // Load cart data from backend
+  // --------------------------
   const loadCartData = async (token) => {
     try {
-      const response = await axios.post(`${url}/api/cart/get`, {}, { headers: { token } });
+      const response = await axios.post(
+        `${url}/api/cart/get`,
+        {},
+        { headers: { token } }
+      );
       setCartItems(response.data.cartData || {});
     } catch (err) {
       console.error("Load cart error:", err);
     }
   };
 
-  // Add to cart
+  // --------------------------
+  // Add item to cart
+  // --------------------------
   const addToCart = async (itemId) => {
     try {
-      // Optimistic UI update
-      setCartItems((prev) => ({ ...prev, [itemId]: (prev[itemId] || 0) + 1 }));
+      // Optimistic update
+      setCartItems((prev) => ({
+        ...prev,
+        [itemId]: (prev[itemId] || 0) + 1,
+      }));
 
       if (token) {
         const response = await axios.post(
@@ -51,7 +66,9 @@ const StoreContextProvider = (props) => {
     }
   };
 
-  // Remove from cart
+  // --------------------------
+  // Remove item from cart
+  // --------------------------
   const removeFromCart = async (itemId) => {
     try {
       setCartItems((prev) => {
@@ -80,7 +97,9 @@ const StoreContextProvider = (props) => {
     }
   };
 
-  // Total amount calculation
+  // --------------------------
+  // Calculate total cart amount
+  // --------------------------
   const getTotalCartAmount = () => {
     let total = 0;
     for (const item in cartItems) {
@@ -92,7 +111,9 @@ const StoreContextProvider = (props) => {
     return total;
   };
 
+  // --------------------------
   // Initial load
+  // --------------------------
   useEffect(() => {
     const loadData = async () => {
       await fetchFoodList();
@@ -105,6 +126,9 @@ const StoreContextProvider = (props) => {
     loadData();
   }, []);
 
+  // --------------------------
+  // Context value
+  // --------------------------
   const contextValue = {
     food_list,
     cartItems,
@@ -113,10 +137,16 @@ const StoreContextProvider = (props) => {
     getTotalCartAmount,
     url,
     token,
-    setToken
+    setToken,
+    query,     // 🔥 search query
+    setQuery,  // 🔥 update search query
   };
 
-  return <StoreContext.Provider value={contextValue}>{props.children}</StoreContext.Provider>;
+  return (
+    <StoreContext.Provider value={contextValue}>
+      {props.children}
+    </StoreContext.Provider>
+  );
 };
 
 export default StoreContextProvider;
