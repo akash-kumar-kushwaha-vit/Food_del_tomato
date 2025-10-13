@@ -15,14 +15,25 @@ const __dirname = path.dirname(__filename);
 
 // App config
 const app = express();
-const port = process.env.PORT || 4000; // ✅ use env port for Render
+const port = process.env.PORT || 4000; // Use Render's port or fallback
 
 // Middleware
 app.use(express.json());
-app.use(cors());
+
+// ✅ Proper CORS setup
+app.use(
+  cors({
+    origin: [
+      "https://frontendeatagain.onrender.com", // your frontend
+      "http://localhost:3000", // optional: for local testing
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true, // allow cookies/auth headers if needed
+  })
+);
 
 // Database connection
-connectDB(); // ✅ will now use your MONGO_URI from .env
+connectDB(); // Uses MONGO_URI from .env
 
 // API routes
 app.use("/api/food", foodRouter);
@@ -38,7 +49,19 @@ app.get("/", (req, res) => {
   res.send("✅ API working successfully");
 });
 
+// Handle 404
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ message: "Server error", error: err.message });
+});
+
 // Server start
 app.listen(port, () => {
   console.log(`🚀 Server running on port ${port}`);
 });
+
